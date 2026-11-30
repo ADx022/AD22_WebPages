@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Motion Lab &mdash; Detecci&oacute;n en tiempo real &middot; H&amp;T Presspart</title>
+<style>
+/* ============================================================
+   TEMA - H&T Presspart Brand Guidelines v3 (enero 2025)
+   Primaria  : Blue #004C93 · Dark Blue #121F4A · Grey #999999 · White
+   Secundaria: Amber #FFBB00 · Cyan #22D9EE · Mauve #C496E0  (nunca combinadas entre si)
+   Angulo de marca: 54.427 grados (pendiente 7:5 -> desplazamiento = altura / 1.4)
+   Tipografia: H&T Stencil (titulares) + Helvetica Neue -> Arial (texto)
+   ============================================================ */
+:root{
+  --blue:#004C93;
+  --dark:#121F4A;
+  --grey:#999999;
+  --white:#FFFFFF;
+  --amber:#FFBB00;
+  --cyan:#22D9EE;
+  --mauve:#C496E0;
+
+  --grey-10:#F5F5F5;
+  --grey-20:#EBEBEB;
+  --grey-40:#D6D6D6;
+  --blue-20:#CCDBE9;
+  --blue-60:#6694BE;
+
+  --ink:#000000;
+  --line:#DCDCDC;
+
+  --f-display:"H&T Stencil","Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif;
+  --f-body:"Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif;
+
+  --radius:2px;
+  --shadow:0 1px 3px rgba(18,31,74,.10);
+  --shadow-lg:0 3px 10px rgba(18,31,74,.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+body{
+  font-family:var(--f-body);
+  letter-spacing:-.01em;            /* tracking -10 */
+  line-height:1.5;
+  background:var(--grey-20);
+  color:var(--ink);
+}
+
+button{font-family:inherit;letter-spacing:inherit}
+
+.wrap{width:min(1240px,calc(100% - 40px));margin:0 auto}
+
+/* ====================== CABECERA DE MARCA ====================== */
+.hdr{background:var(--white)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 10px}
+.logo{height:42px;width:auto;display:block;flex:0 0 auto}  /* minimo 40 px */
+.logo .lg-s{fill:var(--blue)}
+.logo .lg-w{fill:var(--ink)}
+.strap{
+  font-weight:700;color:var(--blue);
+  font-size:clamp(12px,1.05vw,15px);white-space:nowrap;
+}
+
+/* secuencia de paralelogramos a 54.427 grados */
+.angle-strip{display:block;width:100%;height:14px;overflow:hidden;background:var(--white)}
+.angle-strip svg{display:block;width:100%;height:14px}
+
+/* ====================== HERO ====================== */
+.hero{position:relative;overflow:hidden;background:var(--dark);color:var(--white)}
+.hero::after{
+  content:"";position:absolute;top:0;bottom:0;right:0;width:30%;
+  background:var(--blue);
+  clip-path:polygon(calc(100% / 1.4 * 0 + 150px) 0,100% 0,100% 100%,0 100%);
+  z-index:0;
+}
+.hero-in{position:relative;z-index:1;padding:34px 0 36px}
+.eyebrow{
+  font-size:11.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.14em;margin-top:14px;
+}
+h1{
+  font-family:var(--f-display);
+  font-size:clamp(28px,4.2vw,52px);
+  font-weight:700;letter-spacing:-.04em;line-height:1.1;  /* tracking -40, leading 110% */
+  max-width:20ch;
+}
+
+/* ====================== LAYOUT ====================== */
+main{padding:22px 0 34px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+.card-head{
+  position:relative;overflow:hidden;
+  background:var(--blue);color:var(--white);
+  padding:9px 16px;border-radius:var(--radius) var(--radius) 0 0;
+}
+.card-head::after{                 /* paralelogramo 54.427 grados */
+  content:"";position:absolute;top:0;bottom:0;right:0;width:88px;
+  background:rgba(255,255,255,.18);           /* White 10-40%: permitido */
+  clip-path:polygon(26px 0,100% 0,100% 100%,0 100%);
+}
+.card-head.dark{background:var(--dark)}
+.card-head h2{
+  font-family:var(--f-display);letter-spacing:-.03em;
+  font-size:clamp(15px,1.5vw,21px);font-weight:700;line-height:1.2;
+}
+.card-head p{font-size:12px;margin-top:2px;position:relative;z-index:1}
+.card-body{padding:14px 16px 16px}
+
+/* ====================== CONTROLES ====================== */
+.grp + .grp{margin-top:16px}
+.grp-lab{
+  font-size:10px;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--blue);font-weight:700;margin-bottom:7px;
+}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap}
+
+/* pulsadores de funcion con icono */
+.fn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px}
+.fn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--grey-40);background:var(--grey-10);color:var(--ink);
+  border-radius:var(--radius);padding:11px 8px 9px;cursor:pointer;transition:.15s;
+  font-size:11.5px;font-weight:700;text-align:center;line-height:1.2;
+}
+.fn svg{width:30px;height:30px;display:block;flex:0 0 auto}
+.fn svg .st{stroke:var(--blue);fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;transition:.15s}
+.fn svg .fl{fill:var(--blue);stroke:none;transition:.15s}
+.fn:hover:not(:disabled){border-color:var(--blue);background:var(--blue-20)}
+.fn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.fn[aria-pressed="true"] svg .st{stroke:var(--white)}
+.fn[aria-pressed="true"] svg .fl{fill:var(--white)}
+.fn:disabled{opacity:.4;cursor:not-allowed}
+
+/* selector de resolucion */
+.res{
+  border:1px solid var(--grey-40);background:var(--grey-10);color:var(--ink);
+  border-radius:var(--radius);padding:9px 13px;cursor:pointer;transition:.15s;
+  font-size:12.5px;font-weight:700;line-height:1.25;text-align:center;
+}
+.res small{display:block;font-size:10px;font-weight:400;letter-spacing:0;opacity:.75}
+.res:hover:not(:disabled){border-color:var(--blue);background:var(--blue-20)}
+.res[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.res[aria-pressed="true"] small{opacity:.85}
+.res:disabled{opacity:.4;cursor:not-allowed}
+
+.btn-sm{
+  border:1px solid var(--grey-40);background:var(--grey-10);color:var(--ink);
+  border-radius:var(--radius);padding:9px 13px;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:.15s;
+}
+.btn-sm:hover:not(:disabled){background:var(--blue);color:var(--white);border-color:var(--blue)}
+.btn-sm[aria-pressed="true"]{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.btn-sm:disabled{opacity:.4;cursor:not-allowed}
+
+/* pulsadores de color: cada uno pintado con su combinacion */
+.sw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px}
+.sw{
+  display:flex;align-items:center;gap:8px;
+  border:1px solid var(--grey-40);background:var(--grey-10);
+  border-radius:var(--radius);padding:8px 10px;cursor:pointer;
+  font-size:11.5px;font-weight:700;color:var(--ink);text-align:left;transition:.15s;
+}
+.sw:hover{border-color:var(--blue)}
+.sw[aria-pressed="true"]{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.sw .chips{position:relative;width:26px;height:18px;flex:0 0 auto}
+.sw .chip-l{
+  position:absolute;inset:0;border-radius:1px;
+  background:var(--c-line);
+}
+.sw .chip-p{
+  position:absolute;right:-2px;bottom:-2px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--c-dot);border:1.5px solid var(--c-edge);
+}
+
+/* ====================== CAMARA ====================== */
+/* ancho maximo del visor: ~18% menos que el ancho disponible de la columna */
+.stage{
+  position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--dark);
+  width:100%;max-width:var(--stage-max,700px);margin:0 auto;
+}
+video,canvas{position:absolute;inset:0;display:block;width:100%;height:100%;transform:scaleX(-1)}
+canvas{pointer-events:none}
+.ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;padding:24px;
+  color:var(--white);text-align:center;
+}
+.ph strong{font-family:var(--f-display);letter-spacing:-.03em;font-size:clamp(18px,2.2vw,27px)}
+.ph span{font-size:13px;max-width:34ch}
+.ph[hidden]{display:none}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px}
+.btn{
+  border:0;border-radius:var(--radius);padding:12px 20px;min-height:48px;
+  font-weight:700;font-size:clamp(12px,1.1vw,15px);letter-spacing:.03em;
+  color:var(--white);background:var(--blue);cursor:pointer;transition:.18s;
+}
+.btn:hover:not(:disabled){background:var(--dark)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.6px solid var(--blue)}
+.btn.ghost:hover:not(:disabled){background:var(--blue-20)}
+.btn:disabled{background:var(--grey-40);color:#555;cursor:not-allowed;border-color:var(--grey-40)}
+.btn:focus-visible,.btn-sm:focus-visible,.sw:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+
+/* ====================== ESTADO ====================== */
+.status-top{border-top:4px solid var(--cyan)}
+.readout{
+  display:flex;align-items:baseline;gap:10px;margin-top:12px;
+}
+.readout .n{
+  font-family:var(--f-display);letter-spacing:-.04em;
+  font-size:clamp(40px,4.4vw,60px);font-weight:700;line-height:.95;color:var(--dark);
+}
+.readout .l{font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+#estado{min-height:46px;font-size:13.5px}
+
+.steps{margin:10px 0 0;padding-left:18px;font-size:13px}
+.steps li + li{margin-top:7px}
+
+.tip{
+  margin-top:12px;background:var(--grey-10);border-left:3px solid var(--blue);
+  padding:10px 12px;font-size:12.5px;line-height:1.45;
+}
+
+/* ====================== TERMINAL ====================== */
+.term{
+  background:var(--dark);color:var(--white);border-radius:var(--radius);
+  font:600 12.5px/1.45 "Consolas",ui-monospace,monospace;letter-spacing:0;
+  padding:9px 14px;margin-top:18px;
+}
+.term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .tx{color:var(--cyan)}
+
+/* ====================== NOTA + PIE ====================== */
+.note{
+  margin-top:18px;background:var(--white);border-left:4px solid var(--blue);
+  padding:16px 18px;border-radius:var(--radius);box-shadow:var(--shadow);font-size:13px;
+}
+.note p + p{margin-top:7px}
+
+footer{background:var(--white);border-top:3px solid var(--blue);padding:16px 0;font-size:12px}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.foot-in .sign{font-weight:700;color:var(--blue)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{width:calc(100% - 28px)}
+  .strap{display:none}
+  .hero::after{opacity:.35}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== CABECERA ==================== -->
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <svg class="logo" viewBox="690 618 312 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="H&amp;T Presspart"><path class="lg-s" d="M750.81 636.05L714.26 687.15L691.10 687.15L691.10 699.78L771.09 699.78L771.09 636.05L750.81 636.05M767.16 687.28L732.17 687.28L767.16 639.23L767.16 687.28ZM691.12 619.78L691.12 683.52L711.41 683.52L747.95 632.41L771.09 632.41L771.10 619.78L691.12 619.78M695.05 680.34L695.05 632.29L730.04 632.29L695.05 680.34Z"/><path class="lg-w" d="M791.11 681.38L794.33 681.38L794.33 688.70L802.71 688.70L802.71 681.38L805.93 681.38L805.93 699.78L802.71 699.78L802.71 691.48L794.33 691.48L794.33 699.78L791.11 699.78L791.11 681.38ZM821.68 697.72C820.31 699.39 818.66 700.14 816.52 700.14C813.15 700.14 810.72 698.13 810.72 694.68C810.72 692.07 812.84 690.42 814.95 689.34C814.00 688.13 813.10 686.92 813.10 685.32C813.10 682.67 815.11 680.94 817.61 680.94C819.98 680.94 822.19 682.41 822.19 685.35C822.19 687.51 820.65 689.06 818.87 690.01L821.73 693.47C821.94 692.90 822.17 692.18 822.30 690.99L824.87 690.99C824.69 692.59 824.26 694.21 823.43 695.50L826.96 699.78L823.35 699.78L821.68 697.72M816.50 691.28C815.42 691.95 813.66 692.54 813.66 694.73C813.66 696.71 814.93 697.82 816.63 697.82C818.77 697.82 819.54 696.51 820.11 695.76L816.50 691.28M815.72 685.17C815.72 686.38 816.73 687.31 817.40 688.23C818.51 687.49 819.57 686.71 819.57 685.24C819.57 684.03 818.82 683.13 817.68 683.13C816.60 683.13 815.72 683.93 815.72 685.17ZM827.45 681.38L842.35 681.38L842.35 684.16L836.50 684.16L836.50 699.78L833.28 699.78L833.28 684.16L827.45 684.16L827.45 681.38ZM851.66 681.38L859.78 681.38C865.03 681.38 866.04 684.78 866.04 687.07C866.04 689.34 865.03 692.74 859.78 692.72L854.88 692.72L854.88 699.78L851.66 699.78L851.66 681.38M854.88 690.09L859.60 690.09C861.04 690.09 862.82 689.37 862.82 687.05C862.82 684.63 861.35 684.01 859.65 684.01L854.88 684.01L854.88 690.09ZM868.85 681.38L877.64 681.38C881.66 681.38 883.72 683.23 883.72 686.35C883.72 689.88 881.27 690.79 880.68 690.99L880.68 691.04C881.79 691.20 883.41 692.02 883.41 694.94C883.41 697.08 883.72 699.03 884.42 699.78L880.96 699.78C880.48 698.98 880.48 697.98 880.48 697.08C880.48 693.70 879.78 692.20 876.81 692.20L872.07 692.20L872.07 699.78L868.85 699.78L868.85 681.38M872.07 689.75L877.36 689.75C879.39 689.75 880.50 688.75 880.50 686.82C880.50 684.47 878.98 684.01 877.30 684.01L872.07 684.01L872.07 689.75ZM887.00 681.38L900.25 681.38L900.25 684.16L890.22 684.16L890.22 688.98L899.50 688.98L899.50 691.61L890.22 691.61L890.22 697.00L900.43 697.00L900.43 699.78L887.00 699.78L887.00 681.38ZM905.35 693.65C905.35 696.48 907.44 697.59 910.02 697.59C912.85 697.59 913.91 696.20 913.91 694.81C913.91 693.39 913.13 692.82 912.39 692.54C911.10 692.05 909.42 691.71 906.90 691.02C903.75 690.17 902.82 688.26 902.82 686.35C902.82 682.67 906.23 680.94 909.55 680.94C913.39 680.94 916.61 682.98 916.61 686.82L913.39 686.82C913.24 684.45 911.64 683.57 909.42 683.57C907.93 683.57 906.05 684.11 906.05 685.97C906.05 687.25 906.92 687.98 908.24 688.34C908.52 688.41 912.59 689.47 913.55 689.75C915.97 690.48 917.13 692.54 917.13 694.45C917.13 698.57 913.47 700.22 909.81 700.22C905.61 700.22 902.21 698.21 902.13 693.65L905.35 693.65ZM922.05 693.65C922.05 696.48 924.14 697.59 926.72 697.59C929.55 697.59 930.61 696.20 930.61 694.81C930.61 693.39 929.84 692.82 929.09 692.54C927.80 692.05 926.13 691.71 923.60 691.02C920.45 690.17 919.53 688.26 919.53 686.35C919.53 682.67 922.93 680.94 926.25 680.94C930.09 680.94 933.32 682.98 933.32 686.82L930.09 686.82C929.94 684.45 928.34 683.57 926.13 683.57C924.63 683.57 922.75 684.11 922.75 685.97C922.75 687.25 923.62 687.98 924.94 688.34C925.22 688.41 929.30 689.47 930.25 689.75C932.67 690.48 933.83 692.54 933.83 694.45C933.83 698.57 930.17 700.22 926.51 700.22C922.31 700.22 918.91 698.21 918.83 693.65L922.05 693.65ZM936.64 681.38L944.76 681.38C950.02 681.38 951.02 684.78 951.02 687.07C951.02 689.34 950.02 692.74 944.76 692.72L939.86 692.72L939.86 699.78L936.64 699.78L936.64 681.38M939.86 690.09L944.58 690.09C946.02 690.09 947.80 689.37 947.80 687.05C947.80 684.63 946.33 684.01 944.63 684.01L939.86 684.01L939.86 690.09ZM956.85 681.38L960.28 681.38L967.37 699.78L963.91 699.78L962.19 694.91L954.84 694.91L953.11 699.78L949.79 699.78L956.85 681.38M955.72 692.46L961.34 692.46L958.58 684.55L958.50 684.55L955.72 692.46ZM969.12 681.38L977.91 681.38C981.93 681.38 983.99 683.23 983.99 686.35C983.99 689.88 981.54 690.79 980.95 690.99L980.95 691.04C982.06 691.20 983.68 692.02 983.68 694.94C983.68 697.08 983.99 699.03 984.69 699.78L981.24 699.78C980.75 698.98 980.75 697.98 980.75 697.08C980.75 693.70 980.05 692.20 977.09 692.20L972.34 692.20L972.34 699.78L969.12 699.78L969.12 681.38M972.34 689.75L977.63 689.75C979.66 689.75 980.77 688.75 980.77 686.82C980.77 684.47 979.25 684.01 977.58 684.01L972.34 684.01L972.34 689.75ZM985.26 681.38L1000.15 681.38L1000.15 684.16L994.30 684.16L994.30 699.78L991.08 699.78L991.08 684.16L985.26 684.16L985.26 681.38Z"/></svg>
+    <div class="strap">Impacting Tomorrow. Together.</div>
+  </div>
+  <div class="angle-strip" aria-hidden="true">
+    <svg viewBox="0 0 2600 14" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="10,0 330,0 320,14 0,14"        fill="#121F4A"/>
+      <polygon points="350,0 530,0 520,14 340,14"     fill="#004C93"/>
+      <polygon points="550,0 650,0 640,14 540,14"     fill="#6694BE"/>
+      <polygon points="670,0 706,0 696,14 660,14"     fill="#22D9EE"/>
+      <polygon points="726,0 1200,0 1190,14 716,14"   fill="#CCDBE9"/>
+      <polygon points="1220,0 1900,0 1890,14 1210,14" fill="#EBEBEB"/>
+      <polygon points="1920,0 2700,0 2690,14 1910,14" fill="#F5F5F5"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" aria-labelledby="t1">
+  <div class="wrap hero-in">
+    <h1 id="t1">Explorar el movimiento.<br>Comprender los gestos.</h1>
+    <p class="eyebrow">Motion Lab &middot; Visi&oacute;n artificial con MediaPipe</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- ========== COLUMNA PRINCIPAL ========== -->
+    <section class="card">
+      <div class="card-head">
+        <h2 id="tituloCam">Detecci&oacute;n de manos</h2>
+        <p id="descCam">Coloca una o dos manos completas dentro del encuadre.</p>
+      </div>
+
+      <div class="stage" id="stage" aria-busy="false">
+        <video id="video" autoplay playsinline muted aria-label="V&iacute;deo en directo de la c&aacute;mara"></video>
+        <canvas id="canvas" aria-hidden="true"></canvas>
+        <div class="ph" id="ph">
+          <strong>C&aacute;mara desactivada</strong>
+          <span>Espera a que el modelo est&eacute; listo y pulsa &laquo;Activar c&aacute;mara&raquo;.</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="bStart" disabled>Activar c&aacute;mara</button>
+        <button class="btn ghost" id="bStop" disabled>Detener c&aacute;mara</button>
+      </div>
+
+      <div class="card-body" style="border-top:1px solid var(--line)">
+        <div class="grp">
+          <div class="grp-lab">Funci&oacute;n de detecci&oacute;n</div>
+          <div class="fn-row" id="rowFunc" role="group" aria-label="Funci&oacute;n de detecci&oacute;n">
+
+            <button class="fn" type="button" data-fn="manos" aria-pressed="true" disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path class="st" d="M11 18V7.5a1.8 1.8 0 0 1 3.6 0V15"/>
+                <path class="st" d="M14.6 15V6a1.8 1.8 0 0 1 3.6 0v9"/>
+                <path class="st" d="M18.2 15V7.8a1.8 1.8 0 0 1 3.6 0V17"/>
+                <path class="st" d="M21.8 13.6a1.8 1.8 0 0 1 3.6 0v6.3c0 4.4-3.1 8.1-7.6 8.1-3 0-5.1-1.2-6.6-3.4l-4-6a1.8 1.8 0 0 1 2.9-2.1L11 18"/>
+              </svg>
+              <span>Manos</span>
+            </button>
+
+            <button class="fn" type="button" data-fn="rostro" aria-pressed="false" disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="st" cx="16" cy="16" r="11.5"/>
+                <circle class="fl" cx="12" cy="13.5" r="1.6"/>
+                <circle class="fl" cx="20" cy="13.5" r="1.6"/>
+                <path class="st" d="M16 15.5v3.2h-1.8"/>
+                <path class="st" d="M11.4 21.6c1.3 1.5 2.8 2.2 4.6 2.2s3.3-.7 4.6-2.2"/>
+              </svg>
+              <span>Rostro</span>
+            </button>
+
+            <button class="fn" type="button" data-fn="cuerpo" aria-pressed="false" disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="fl" cx="16" cy="5.6" r="2.8"/>
+                <path class="st" d="M16 9.4v9"/>
+                <path class="st" d="M7.6 12.4 16 11l8.4 1.4"/>
+                <path class="st" d="m16 18.4-4.6 3.2L9 28"/>
+                <path class="st" d="m16 18.4 4.6 3.2L23 28"/>
+              </svg>
+              <span>Postura</span>
+            </button>
+
+            <button class="fn" type="button" data-fn="objetos" aria-pressed="false" disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path class="st" d="M4.5 10.5v-4a2 2 0 0 1 2-2h4"/>
+                <path class="st" d="M27.5 10.5v-4a2 2 0 0 0-2-2h-4"/>
+                <path class="st" d="M4.5 21.5v4a2 2 0 0 0 2 2h4"/>
+                <path class="st" d="M27.5 21.5v4a2 2 0 0 1-2 2h-4"/>
+                <rect class="st" x="11" y="11" width="10" height="10" rx="1.5"/>
+              </svg>
+              <span>Objetos</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="grp-lab">Resoluci&oacute;n de captura</div>
+          <div class="btn-row" id="rowRes" role="group" aria-label="Resoluci&oacute;n de captura">
+            <button class="res" type="button" data-w="640" data-h="480" aria-pressed="true">
+              640 &times; 480<small>Actual</small>
+            </button>
+            <button class="res" type="button" data-w="480" data-h="360" aria-pressed="false">
+              480 &times; 360<small>M&aacute;s fluida</small>
+            </button>
+            <button class="res" type="button" data-w="320" data-h="240" aria-pressed="false">
+              320 &times; 240<small>M&iacute;nima carga</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="grp-lab">Colores de detecci&oacute;n</div>
+          <div class="sw-row" id="rowCol" role="group" aria-label="Colores de detecci&oacute;n"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LATERAL ========== -->
+    <aside>
+      <section class="card status-top">
+        <div class="card-body">
+          <div class="grp-lab">Estado del an&aacute;lisis</div>
+          <p id="estado" role="status" aria-live="polite">Cargando MediaPipe&hellip;</p>
+          <div class="readout">
+            <span class="n" id="count">&mdash;</span>
+            <span class="l" id="countLab">Manos detectadas</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <div class="card-head dark"><h2>C&oacute;mo utilizarlo</h2></div>
+        <div class="card-body">
+          <ol class="steps">
+            <li>Elige una funci&oacute;n de detecci&oacute;n.</li>
+            <li>Activa la c&aacute;mara y acepta el permiso.</li>
+            <li>Busca buena iluminaci&oacute;n y un encuadre completo.</li>
+            <li>Cambia los colores cuando lo necesites.</li>
+          </ol>
+          <div class="tip" id="tip">Esta funci&oacute;n muestra puntos de las manos. Todav&iacute;a no interpreta gestos.</div>
+        </div>
+      </section>
+
+      <div class="term">
+        <div>FPS&nbsp;:&nbsp; <span id="fps">--</span></div>
+        <div class="tx">OUT&nbsp;:&nbsp; <span id="out">--</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="note" aria-label="Privacidad y l&iacute;mites">
+    <p><strong>Privacidad:</strong> las im&aacute;genes se procesan en este navegador. Esta versi&oacute;n no graba ni env&iacute;a el v&iacute;deo a un servidor. La biblioteca y los modelos se descargan desde Internet.</p>
+    <p><strong>Uso experimental:</strong> no es una herramienta cl&iacute;nica, no verifica la administraci&oacute;n o la toma de medicamentos y la detecci&oacute;n de objetos no identifica f&aacute;rmacos.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Motion Lab &middot; Prototipo t&eacute;cnico con MediaPipe Tasks Vision</span>
+    <span class="sign">Impacting Tomorrow. Together.</span>
+  </div>
+</footer>
+
+<script type="module">
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+const video  = $('video');
+const canvas = $('canvas');
+const ctx    = canvas.getContext('2d');
+const stage  = $('stage');
+const estado = $('estado');
+const count  = $('count');
+const ph     = $('ph');
+const bStart = $('bStart');
+const bStop  = $('bStop');
+
+const VERSION = '0.10.14';
+const MODELS  = 'https://storage.googleapis.com/mediapipe-models';
+
+/* ---------- Funciones de deteccion ---------- */
+const FUNCS = {
+  manos:{
+    title:'Detecci\u00f3n de manos',
+    desc:'Coloca una o dos manos completas dentro del encuadre.',
+    label:'Manos detectadas',
+    tip:'Esta funci\u00f3n muestra puntos de las manos. Todav\u00eda no interpreta gestos.',
+    cls:'HandLandmarker',
+    model:`${MODELS}/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task`,
+    opts:{numHands:2}
+  },
+  rostro:{
+    title:'Puntos del rostro',
+    desc:'Coloca el rostro frente a la c\u00e1mara, con buena iluminaci\u00f3n.',
+    label:'Rostros detectados',
+    tip:'Dibuja puntos y contornos del rostro. No identifica personas ni analiza emociones.',
+    cls:'FaceLandmarker',
+    model:`${MODELS}/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`,
+    opts:{numFaces:1,outputFaceBlendshapes:false,outputFacialTransformationMatrixes:false}
+  },
+  cuerpo:{
+    title:'Postura corporal',
+    desc:'Al\u00e9jate de la c\u00e1mara para mostrar el cuerpo lo m\u00e1s completo posible.',
+    label:'Cuerpos detectados',
+    tip:'Muestra hombros, codos, caderas y otras articulaciones. Todav\u00eda no cuenta movimientos.',
+    cls:'PoseLandmarker',
+    model:`${MODELS}/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task`,
+    opts:{numPoses:1,outputSegmentationMasks:false}
+  },
+  objetos:{
+    title:'Detecci\u00f3n de objetos',
+    desc:'Muestra objetos cotidianos como una taza, una botella o un tel\u00e9fono.',
+    label:'Objetos detectados',
+    tip:'Solo detecta categor\u00edas conocidas por el modelo. Las etiquetas pueden aparecer en ingl\u00e9s.',
+    cls:'ObjectDetector',
+    model:`${MODELS}/object_detector/efficientdet_lite0/float32/latest/efficientdet_lite0.tflite`,
+    opts:{scoreThreshold:0.5,maxResults:5}
+  }
+};
+
+/* ---------- Paletas de dibujo ----------
+   Son una ayuda visual sobre el video, no superficies de marca. */
+const PALETTES = [
+  {id:'clasico', name:'Original',  line:'#00E676', dot:'#FF5252', edge:'#121F4A'},
+  {id:'cyan',    name:'Cyan',      line:'#22D9EE', dot:'#FFFFFF', edge:'#121F4A'},
+  {id:'amber',   name:'Amber',     line:'#FFBB00', dot:'#121F4A', edge:'#FFFFFF'},
+  {id:'mauve',   name:'Mauve',     line:'#C496E0', dot:'#121F4A', edge:'#FFFFFF'},
+  {id:'blanco',  name:'Blanco',    line:'#FFFFFF', dot:'#121F4A', edge:'#121F4A'}
+];
+let palette = PALETTES[0];
+
+/* construye los pulsadores de color, cada uno pintado con su combinacion */
+const rowCol = $('rowCol');
+PALETTES.forEach((p,i) => {
+  const b = document.createElement('button');
+  b.className = 'sw';
+  b.type = 'button';
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.style.setProperty('--c-line', p.line);
+  b.style.setProperty('--c-dot',  p.dot);
+  b.style.setProperty('--c-edge', p.edge);
+  b.innerHTML = `<span class="chips" aria-hidden="true">
+      <span class="chip-l"></span><span class="chip-p"></span>
+    </span><span>${p.name}</span>`;
+  b.addEventListener('click', () => {
+    palette = p;
+    rowCol.querySelectorAll('.sw').forEach(o =>
+      o.setAttribute('aria-pressed', String(o === b)));
+  });
+  rowCol.appendChild(b);
+});
+
+/* ---------- Estado ---------- */
+let vision, fileset, detector, draw;
+let mode = 'manos';
+let stream, raf;
+let running = false, starting = false, loading = false;
+let lastTime = -1, lastCount = -1;
+let fpsT = performance.now(), fpsN = 0;
+let res = {w:640, h:480};
+
+/* ---------- Resolucion de captura ---------- */
+const rowRes = $('rowRes');
+rowRes.querySelectorAll('.res').forEach(b => {
+  b.addEventListener('click', async () => {
+    res = {w:+b.dataset.w, h:+b.dataset.h};
+    rowRes.querySelectorAll('.res').forEach(o =>
+      o.setAttribute('aria-pressed', String(o === b)));
+
+    // si la camara esta activa, se reinicia con la nueva resolucion
+    if(running){
+      stop();
+      estado.textContent = `Cambiando a ${res.w} \u00d7 ${res.h}\u2026`;
+      await start();
+    }else{
+      estado.textContent = `Resoluci\u00f3n ${res.w} \u00d7 ${res.h} seleccionada.`;
+    }
+  });
+});
+
+/* ---------- Arranque ---------- */
+async function boot(){
+  try{
+    vision = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSION}/+esm`);
+    fileset = await vision.FilesetResolver.forVisionTasks(
+      `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSION}/wasm`);
+    draw = new vision.DrawingUtils(ctx);
+    await loadFunc('manos');
+  }catch(e){
+    console.error(e);
+    estado.textContent = 'No se pudo cargar MediaPipe. Revisa la conexi\u00f3n y la consola.';
+  }
+}
+
+async function loadFunc(key){
+  if(loading || starting) return;
+  stop();
+
+  loading = true;
+  setFuncButtons(key, true);
+  bStart.disabled = true;
+
+  const f = FUNCS[key];
+  $('tituloCam').textContent = f.title;
+  $('descCam').textContent   = f.desc;
+  $('countLab').textContent  = f.label;
+  $('tip').textContent       = f.tip;
+  estado.textContent = `Cargando: ${f.title}. La primera vez puede tardar\u2026`;
+
+  try{
+    if(detector){ detector.close(); detector = undefined; }
+    detector = await vision[f.cls].createFromOptions(fileset,{
+      baseOptions:{modelAssetPath:f.model},
+      runningMode:'VIDEO',
+      ...f.opts
+    });
+    mode = key;
+    estado.textContent = 'Todo listo. Puedes activar la c\u00e1mara.';
+  }catch(e){
+    console.error(e);
+    estado.textContent = 'No se pudo cargar esta funci\u00f3n. Prueba otra o rec\u00e1rgala.';
+  }finally{
+    loading = false;
+    setFuncButtons(mode, false);
+    bStart.disabled = !detector;
+  }
+}
+
+function setFuncButtons(active, disabled){
+  document.querySelectorAll('.fn').forEach(b => {
+    b.disabled = disabled;
+    b.setAttribute('aria-pressed', String(b.dataset.fn === active));
+  });
+}
+
+document.querySelectorAll('.fn').forEach(b => {
+  b.addEventListener('click', () => loadFunc(b.dataset.fn));
+});
+
+/* ---------- Camara ---------- */
+async function start(){
+  if(running || starting || loading || !detector) return;
+
+  if(!navigator.mediaDevices?.getUserMedia){
+    estado.textContent = 'La c\u00e1mara requiere localhost o HTTPS en un navegador compatible.';
+    return;
+  }
+
+  starting = true;
+  bStart.disabled = true;
+  setFuncButtons(mode, true);
+  stage.setAttribute('aria-busy','true');
+  estado.textContent = 'Solicitando acceso a la c\u00e1mara\u2026';
+
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:'user',width:{ideal:res.w},height:{ideal:res.h},aspectRatio:{ideal:4/3}},
+      audio:false
+    });
+    video.srcObject = stream;
+    await video.play();
+    fit();
+
+    running = true; lastTime = -1; lastCount = -1;
+    ph.hidden = true;
+    bStop.disabled = false;
+    count.textContent = '0';
+    estado.textContent = `C\u00e1mara activada a ${video.videoWidth} \u00d7 ${video.videoHeight}. Analizando\u2026`;
+    loop();
+  }catch(e){
+    stop();
+    console.error(e);
+    estado.textContent =
+      e.name === 'NotAllowedError' ? 'Permiso denegado. Habilita la c\u00e1mara en el navegador.' :
+      e.name === 'NotFoundError'   ? 'No se ha encontrado ninguna c\u00e1mara.' :
+      e.name === 'NotReadableError'? 'La c\u00e1mara est\u00e1 ocupada por otra aplicaci\u00f3n.' :
+      'No se pudo activar la c\u00e1mara. Revisa la consola.';
+  }finally{
+    starting = false;
+    setFuncButtons(mode, loading);
+    stage.setAttribute('aria-busy','false');
+  }
+}
+
+function stop(){
+  running = false;
+  cancelAnimationFrame(raf);
+  if(stream){ stream.getTracks().forEach(t => t.stop()); stream = undefined; }
+  video.pause();
+  video.srcObject = null;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ph.hidden = false;
+  count.textContent = '\u2014';
+  lastCount = -1;
+  $('fps').textContent = '--';
+  $('out').textContent = '--';
+  bStart.disabled = !detector || loading;
+  bStop.disabled = true;
+  stage.setAttribute('aria-busy','false');
+  estado.textContent = 'C\u00e1mara detenida.';
+}
+
+function fit(){
+  const w = video.videoWidth, h = video.videoHeight;
+  if(!w || !h) return;
+  if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+  stage.style.aspectRatio = `${w} / ${h}`;
+}
+
+/* ---------- Dibujo ---------- */
+function drawPoints(points, connections, radius = 4){
+  if(connections){
+    draw.drawConnectors(points, connections, {color:palette.edge, lineWidth:6});
+    draw.drawConnectors(points, connections, {color:palette.line, lineWidth:3});
+  }
+  draw.drawLandmarks(points, {color:palette.edge, fillColor:palette.dot, lineWidth:1, radius});
+}
+
+function drawFace(points){
+  const F = vision.FaceLandmarker;
+  drawPoints(points, [
+    ...F.FACE_LANDMARKS_FACE_OVAL,
+    ...F.FACE_LANDMARKS_LEFT_EYE,  ...F.FACE_LANDMARKS_RIGHT_EYE,
+    ...F.FACE_LANDMARKS_LEFT_EYEBROW, ...F.FACE_LANDMARKS_RIGHT_EYEBROW,
+    ...F.FACE_LANDMARKS_LIPS
+  ], 1);
+}
+
+function drawPose(points){
+  const vis = points.map(p => ({...p, visibility: p.visibility ?? 1}));
+  const conn = vision.PoseLandmarker.POSE_CONNECTIONS.filter(c =>
+    vis[c.start].visibility >= 0.5 && vis[c.end].visibility >= 0.5);
+  draw.drawConnectors(vis, conn, {color:palette.edge, lineWidth:6});
+  draw.drawConnectors(vis, conn, {color:palette.line, lineWidth:3});
+  draw.drawLandmarks(vis.filter(p => p.visibility >= 0.5),
+    {color:palette.edge, fillColor:palette.dot, lineWidth:1, radius:4});
+}
+
+function drawBox(det){
+  const b = det.boundingBox; if(!b) return;
+  const cat = det.categories?.[0];
+  const text = (cat?.displayName || cat?.categoryName || 'Objeto') +
+               (cat ? ` ${Math.round(cat.score*100)}%` : '');
+
+  ctx.save();
+  ctx.strokeStyle = palette.edge; ctx.lineWidth = 6;
+  ctx.strokeRect(b.originX, b.originY, b.width, b.height);
+  ctx.strokeStyle = palette.line; ctx.lineWidth = 3;
+  ctx.strokeRect(b.originX, b.originY, b.width, b.height);
+
+  ctx.font = '700 15px Arial, sans-serif';
+  const lw = ctx.measureText(text).width + 16, lh = 26;
+  // el canvas se muestra en espejo: compensamos el texto
+  const right = Math.min(canvas.width, Math.max(lw, b.originX + b.width));
+  const top   = Math.max(0, Math.min(canvas.height - lh, b.originY - lh));
+  ctx.translate(right, top); ctx.scale(-1,1);
+  ctx.fillStyle = palette.edge;
+  ctx.fillRect(0,0,lw,lh);
+  ctx.fillStyle = palette.edge.toUpperCase() === '#FFFFFF' ? '#000000' : '#FFFFFF';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 8, lh/2);
+  ctx.restore();
+}
+
+function handle(res){
+  let n = 0;
+  if(mode === 'manos'){
+    n = res.landmarks.length;
+    res.landmarks.forEach(p => drawPoints(p, vision.HandLandmarker.HAND_CONNECTIONS));
+  }else if(mode === 'rostro'){
+    n = res.faceLandmarks.length;
+    res.faceLandmarks.forEach(drawFace);
+  }else if(mode === 'cuerpo'){
+    n = res.landmarks.length;
+    res.landmarks.forEach(drawPose);
+  }else{
+    n = res.detections.length;
+    res.detections.forEach(drawBox);
+  }
+
+  if(n !== lastCount){
+    lastCount = n;
+    count.textContent = String(n);
+    estado.textContent = n > 0
+      ? 'Detecci\u00f3n activa. Resultados visibles sobre el v\u00eddeo.'
+      : 'Sin detecciones. Revisa la iluminaci\u00f3n y el encuadre.';
+    $('out').textContent = `${FUNCS[mode].label.toLowerCase()}: ${n}`;
+  }
+}
+
+function loop(){
+  if(!running) return;
+  try{
+    if(video.readyState >= 2 && video.currentTime !== lastTime){
+      lastTime = video.currentTime;
+      fit();
+      const res = detector.detectForVideo(video, performance.now());
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      handle(res);
+
+      fpsN++;
+      const now = performance.now();
+      if(now - fpsT >= 1000){
+        $('fps').textContent = fpsN + ' / s';
+        fpsN = 0; fpsT = now;
+      }
+    }
+    raf = requestAnimationFrame(loop);
+  }catch(e){
+    stop();
+    console.error(e);
+    estado.textContent = 'El an\u00e1lisis se ha detenido. Consulta la consola del navegador.';
+  }
+}
+
+bStart.addEventListener('click', start);
+bStop.addEventListener('click', stop);
+window.addEventListener('pagehide', stop);
+document.addEventListener('visibilitychange', () => { if(document.hidden && running) stop(); });
+
+boot();
+</script>
+</body>
+</html>
